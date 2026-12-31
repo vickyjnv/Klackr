@@ -51,6 +51,10 @@ Mechanical keyboard and mouse click sound simulator for macOS and Windows. Klack
    - Open Klackr from Applications.
    - When prompted, click **Grant Input Monitoring** (or go to *System Settings > Privacy & Security > Input Monitoring* and enable **Klackr**).
    - Click the Klackr menu bar icon and tap **Restart to Apply Permission**.
+   - If keystrokes still produce no sound (stale permission entry from an ad-hoc build), reset Input Monitoring and relaunch:
+     ```bash
+     tccutil reset ListenEvent io.github.vicky.klackr
+     ```
 
 ### Windows Quick Setup (Installer - Recommended)
 
@@ -195,10 +199,14 @@ Klackr operates in **listen-only mode** (`.listenOnly`). It **never** logs, stor
 
 ### Resetting Duplicate Permissions (macOS)
 
-If you rebuild from source multiple times, macOS may list duplicate entries in Input Monitoring. To clean up:
-1. Open **System Settings > Privacy & Security > Input Monitoring**.
-2. Select old entries and click the minus (**−**) button.
-3. Relaunch Klackr to re-add the active build.
+If you rebuild from source multiple times or keystrokes stop playing sound after updating an ad-hoc build, macOS may hold stale or duplicate Input Monitoring entries. To reset:
+1. Quit Klackr (`⌘Q`).
+2. Reset Input Monitoring in Terminal:
+   ```bash
+   tccutil reset ListenEvent io.github.vicky.klackr
+   ```
+   *(Or open **System Settings > Privacy & Security > Input Monitoring**, select old entries, and click the minus **−** button.)*
+3. Relaunch Klackr from `/Applications` and grant **Input Monitoring** again.
 
 ---
 
